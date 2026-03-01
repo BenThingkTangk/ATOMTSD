@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Avant Pathfinder × ATOM – Agentic AI Co‑Pilot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --avant-blue: #2563eb;
+      --avant-blue-dark: #1d4ed8;
+      --avant-blue-light: #e0ecff;
+      --avant-teal: #06b6d4;
+      --avant-gray-bg: #f3f4f6;
+      --avant-gray-card: #ffffff;
+      --avant-border: #e5e7eb;
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffffff, var(--avant-gray-bg));
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--avant-blue);
+      text-decoration: none;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to right, rgba(248, 250, 252, 0.96), rgba(239, 246, 255, 0.96));
+      border-bottom: 1px solid rgba(209, 213, 219, 0.7);
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-bar-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--avant-blue-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .top-bar-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-bar-cta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .top-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      background: #ffffff;
+      font-size: 10px;
+      color: #1f2933;
+    }
+
+    .top-ghost {
+      border-radius: 999px;
+      border: none;
+      padding: 5px 10px;
+      font-size: 10px;
+      color: var(--avant-blue-dark);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-panel {
+      border-radius: 18px;
+      border: 1px solid rgba(209, 213, 219, 0.8);
+      background: radial-gradient(circle at top left, #eff6ff, #ffffff);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 640px;
+    }
+
+    .hero-emblem {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--avant-blue-dark);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0b1120;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hero-metric {
+      border-radius: 12px;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 7px 8px;
+      font-size: 10px;
+    }
+
+    .hero-metric-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #6b7280;
+      font-size: 9px;
+    }
+
+    .hero-metric-value {
+      font-weight: 700;
+      font-size: 15px;
+      color: #111827;
+    }
+
+    .hero-metric-caption {
+      color: #6b7280;
+      font-size: 10px;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 60px;
+      align-self: flex-start;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--avant-border);
+      padding: 10px 10px 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #4b5563;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .nav-item span {
+      max-width: 76%;
+    }
+
+    .nav-item small {
+      font-size: 10px;
+      color: #9ca3af;
+    }
+
+    .nav-item:hover {
+      background: #f3f4f6;
+      transform: translateX(2px);
+    }
+
+    .nav-item.active {
+      background: var(--avant-blue-light);
+      color: #1d4ed8;
+      font-weight: 600;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    section.card {
+      background: var(--avant-gray-card);
+      border-radius: 18px;
+      border: 1px solid var(--avant-border);
+      padding: 14px 14px 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section.card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    section.card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header-left {
+      border-left: 3px solid var(--avant-blue);
+      padding-left: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0b1120;
+    }
+
+    .card-tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: #4b5563;
+      background: #f9fafb;
+    }
+
+    .chip-strong {
+      background: var(--avant-blue-light);
+      border-color: rgba(37, 99, 235, 0.3);
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric-card {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 8px 9px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      border-color: rgba(37, 99, 235, 0.4);
+    }
+
+    .metric-label {
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 9px;
+      color: #6b7280;
+    }
+
+    .metric-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .metric-caption {
+      color: #6b7280;
+      font-size: 11px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      overflow: hidden;
+      font-size: 10px;
+      background: #f9fafb;
+      white-space: nowrap;
+    }
+
+    .toggle-btn {
+      padding: 4px 10px;
+      border: none;
+      background: transparent;
+      color: #6b7280;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--avant-blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-col {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 8px 9px;
+      background: #f9fafb;
+      font-size: 11px;
+    }
+
+    .flow-title {
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .flow-step {
+      color: #4b5563;
+      margin-bottom: 3px;
+    }
+
+    .flow-step span {
+      color: #9ca3af;
+    }
+
+    .tagline-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .simple-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 11px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .simple-table th,
+    .simple-table td {
+      border: 1px solid #e5e7eb;
+      padding: 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .simple-table th {
+      background: #eff6ff;
+      font-weight: 600;
+      color: #1d4ed8;
+      font-size: 11px;
+    }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-card {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 7px 9px;
+      font-size: 11px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pill-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .pill-title {
+      font-weight: 600;
+      font-size: 11px;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .accordion {
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .accordion-item + .accordion-item {
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .accordion-header {
+      padding: 6px 8px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .accordion-header span {
+      max-width: 85%;
+    }
+
+    .accordion-header small {
+      font-size: 10px;
+      color: #9ca3af;
+    }
+
+    .accordion-body {
+      padding: 6px 8px 8px;
+      background: #ffffff;
+      font-size: 11px;
+      color: #4b5563;
+      display: none;
+    }
+
+    ol {
+      font-size: 11px;
+      color: #374151;
+      margin-left: 16px;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    ol li {
+      margin-bottom: 3px;
+    }
+
+    .cta-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 11px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(to right, var(--avant-blue), var(--avant-teal));
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #374151;
+      padding: 5px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f3f4f6;
+    }
+
+    .assistant-box {
+      max-height: 190px;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 6px 8px;
+      background: #f9fafb;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .assistant-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .assistant-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 6px 10px;
+      font-size: 11px;
+      outline: none;
+    }
+
+    .note {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        position: static;
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+        padding: 8px;
+        border-radius: 999px;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      }
+      .nav-title {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        gap: 6px;
+      }
+      .nav-item {
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 24px;
+      }
+      .hero-panel {
+        padding: 14px 12px 12px;
+      }
+      .top-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .top-bar-cta {
+        align-self: stretch;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>
+        <div class="top-bar-title">Avant Pathfinder × ATOM</div>
+        <div class="top-bar-sub">Agentic AI co‑pilot concept · Interactive narrative</div>
+      </div>
+      <div class="top-bar-cta">
+        <div class="top-pill">Concept demo · Not final UI</div>
+        <button class="top-ghost" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">
+          Ask ATOM about this →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header>
+      <div class="hero-panel">
+        <div class="hero-text">
+          <div class="hero-emblem">Avant Pathfinder × ATOM</div>
+          <div class="hero-title">Turn every Pathfinder session into a live, AI‑powered strategy room.</div>
+          <p class="hero-subtitle">
+            ATOM transforms Pathfinder from a static form and research queue into a live discovery
+            co‑pilot – with real‑time coaching, Dynamic Matrices that update as you talk, and
+            same‑session, evidence‑backed recommendations.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <div class="hero-metric-label">IQA Time</div>
+              <div class="hero-metric-value">60 → 20–25 min</div>
+              <div class="hero-metric-caption">Faster, more conversational discovery.</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-label">Turnaround</div>
+              <div class="hero-metric-value">Days → Minutes</div>
+              <div class="hero-metric-caption">Recommendations before the call ends.</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-label">Conversion</div>
+              <div class="hero-metric-value">+ 20–25%</div>
+              <div class="hero-metric-caption">Modeled uplift with a live co‑pilot.</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-label">Advisor Load</div>
+              <div class="hero-metric-value">↓</div>
+              <div class="hero-metric-caption">Less manual research and orchestration.</div>
+            </div>
+          </div>
+        </div>
+        <div class="badge">Confidential · Internal Concept</div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="nav">
+        <div class="nav-title">Sections</div>
+        <ul class="nav-list" id="navList">
+          <li class="nav-item active" data-target="hero-card">
+            <span>1. Overview</span><small>Impact</small>
+          </li>
+          <li class="nav-item" data-target="experience">
+            <span>2. Pathfinder Today vs ATOM</span><small>Workflow</small>
+          </li>
+          <li class="nav-item" data-target="matrices">
+            <span>3. Dynamic Matrices</span><small>AI-powered</small>
+          </li>
+          <li class="nav-item" data-target="atlas">
+            <span>4. Atlas × ATOM</span><small>Data centers</small>
+          </li>
+          <li class="nav-item" data-target="architecture">
+            <span>5. Architecture</span><small>Technical</small>
+          </li>
+          <li class="nav-item" data-target="roadmap">
+            <span>6. Roadmap</span><small>Phases</small>
+          </li>
+          <li class="nav-item" data-target="roi">
+            <span>7. ROI & Risk</span><small>Value</small>
+          </li>
+          <li class="nav-item" data-target="team">
+            <span>8. Team & Story</span><small>Execution</small>
+          </li>
+          <li class="nav-item" data-target="examples">
+            <span>9. Live ATOM Examples</span><small>Proof</small>
+          </li>
+          <li class="nav-item" data-target="assistant">
+            <span>10. Ask ATOM</span><small>Q&A</small>
+          </li>
+        </ul>
+      </nav>
+
+      <main>
+        <!-- Overview -->
+        <section id="hero-card" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Executive Overview</h2>
+              <p class="card-tagline">
+                The fastest path from Pathfinder IQA to trusted, evidence‑backed recommendations – without
+                adding headcount or replacing existing systems.
+              </p>
+            </div>
+            <div class="toggle-group" id="stateToggle">
+              <button class="toggle-btn active" data-state="current">Today</button>
+              <button class="toggle-btn" data-state="atom">With ATOM</button>
+            </div>
+          </div>
+
+          <div class="chips">
+            <div class="chip chip-strong">Embedded in Pathfinder</div>
+            <div class="chip">Trusted Advisor Co‑Pilot</div>
+            <div class="chip">AI‑Powered Dynamic Matrices</div>
+            <div class="chip">Atlas AI Augmentation</div>
+          </div>
+
+          <div class="metrics-grid" id="metricsGrid"></div>
+          <p class="tagline-note">
+            Think of ATOM as a Pathfinder‑native intelligence layer that shortens cycles, improves close rates,
+            and makes every recommendation feel inevitable.
+          </p>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Pathfinder Today vs Pathfinder with ATOM</h2>
+              <p class="card-tagline">
+                A single before/after view that every Trusted Advisor will recognize within their first week.
+              </p>
+            </div>
+          </div>
+
+          <div class="cols-2">
+            <div class="flow-col">
+              <div class="flow-title">Today</div>
+              <div class="flow-step"><span>1.</span> 60+ minute IQAs using static forms.</div>
+              <div class="flow-step"><span>2.</span> Submission disappears into a 3–5 day queue.</div>
+              <div class="flow-step"><span>3.</span> Engineering does 2–4 hours of manual research.</div>
+              <div class="flow-step"><span>4.</span> Static Dynamic Matrices and PDFs arrive via email.</div>
+              <div class="flow-step"><span>5.</span> Advisor reconnects days later – context and momentum have leaked.</div>
+            </div>
+            <div class="flow-col">
+              <div class="flow-title">With ATOM</div>
+              <div class="flow-step"><span>1.</span> IQA answers and call audio stream into ATOM as the conversation happens.</div>
+              <div class="flow-step"><span>2.</span> Coaching panel suggests the next best question, positioning, and objection handling.</div>
+              <div class="flow-step"><span>3.</span> Dynamic Matrices constantly re‑score providers as new signals appear.</div>
+              <div class="flow-step"><span>4.</span> Rank‑ordered providers, rationale, and artifacts are ready before the call ends.</div>
+              <div class="flow-step"><span>5.</span> Advisor leaves with a finished story and clear next steps – not a backlog.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Matrices -->
+        <section id="matrices" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">AI‑Powered Dynamic Matrices</h2>
+              <p class="card-tagline">
+                Your most important Pathfinder artifact becomes a living, real‑time decision engine.
+              </p>
+            </div>
+          </div>
+
+          <p style="font-size:11px;color:#374151;margin-bottom:6px;">
+            Dynamic Matrices already anchor advisor conversations. ATOM upgrades them from “static
+            scorecard built later” to “always‑current view of the market that moves with the call.”
+          </p>
+
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Today</th>
+                <th>With ATOM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Matrix population</td>
+                <td>Manual, after the call</td>
+                <td>Auto‑populated in real time as IQA and call signals arrive</td>
+              </tr>
+              <tr>
+                <td>Provider ranking</td>
+                <td>Locked per submission</td>
+                <td>Continuously re‑ranked based on requirements and signals</td>
+              </tr>
+              <tr>
+                <td>Scoring transparency</td>
+                <td>Subjective; depends on engineer bandwidth</td>
+                <td>Evidence‑backed; every score has “why” and a source</td>
+              </tr>
+              <tr>
+                <td>Fit rationale</td>
+                <td>Summarized later in a doc</td>
+                <td>Generated instantly with customer‑friendly language</td>
+              </tr>
+              <tr>
+                <td>Customer deliverable</td>
+                <td>Manually assembled per deal</td>
+                <td>Advisor and customer versions created automatically</td>
+              </tr>
+              <tr>
+                <td>Handling data gaps</td>
+                <td>Implicit or invisible</td>
+                <td>Explicit “Evidence Pending” flags instead of guesswork</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pill-grid">
+            <div class="pill-card">
+              <div class="pill-title">Auto‑Population</div>
+              <div>
+                The moment an IQA answer is captured, Dynamic Matrices begin filling in with scored
+                providers – advisors no longer copy, paste, or rebuild matrices by hand.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Real‑Time Re‑Ranking</div>
+              <div>
+                Mention a compliance requirement, budget guardrail, or integration constraint mid‑call and
+                watch provider rankings adjust live in the coaching panel.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Explainable Scoring</div>
+              <div>
+                Clicking into any cell shows the factors behind the score: requirements, provider facts,
+                and supporting documentation – no more “black‑box” trust issues.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Dual‑Mode Output</div>
+              <div>
+                Advisors see confidence flags and coaching hints; customers see a clean, branded matrix
+                that makes the recommendation story obvious and easy to forward.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Atlas -->
+        <section id="atlas" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Atlas × ATOM – Global Data Center Discovery</h2>
+              <p class="card-tagline">
+                Turn the world’s most complex infrastructure decisions into a guided, conversational experience.
+              </p>
+            </div>
+          </div>
+
+          <p style="font-size:11px;color:#374151;margin-bottom:6px;">
+            Atlas gives Pathfinder a powerful lens into global data center providers. ATOM connects that lens
+            directly to customer requirements and advisor conversations.
+          </p>
+
+          <div class="pill-grid">
+            <div class="pill-card">
+              <div class="pill-title">Requirement‑to‑Search Translation</div>
+              <div>
+                Latency targets, regulatory needs, geography, power, and colo vs hyperscale choices from the
+                IQA become structured Atlas queries automatically – no manual filter gymnastics mid‑call.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Geo‑Aware Ranking</div>
+              <div>
+                Atlas results are ranked by real regional depth, certifications, and connectivity – recognizing
+                that “APAC coverage” and “EMEA sovereignty” are not the same problem.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Constraint‑First Filtering</div>
+              <div>
+                Hard “must‑have” constraints are honored before AI scoring begins. If a provider fails a
+                non‑negotiable requirement, it simply never appears in the list.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">“Ask Atlas” Live</div>
+              <div>
+                Advisors can ask, “Who has Tier III+ in Southeast Asia with SOC 2 Type II?” and receive a
+                structured, cited answer from Atlas in plain language during the call.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Dynamic Matrix Integration</div>
+              <div>
+                Atlas results feed straight into Dynamic Matrices for data center deals, enabling side‑by‑side
+                comparisons that are always current and always explainable.
+              </div>
+            </div>
+          </div>
+
+          <table class="simple-table" style="margin-top:8px;">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>What Atlas + ATOM Unlock</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Phase 2</td>
+                <td>Atlas data center category can be included in the POC, with its data available inside ATOM’s knowledge layer.</td>
+              </tr>
+              <tr>
+                <td>Phase 3</td>
+                <td>“Ask Atlas” conversational queries against live provider data, with geo‑aware ranking in the coaching panel.</td>
+              </tr>
+              <tr>
+                <td>Phase 4</td>
+                <td>Full Atlas integration and Dynamic Matrix auto‑population for data center categories.</td>
+              </tr>
+              <tr>
+                <td>Phase 5</td>
+                <td>Atlas‑powered, conversational discovery across regions, with performance dashboards on top.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Architecture -->
+        <section id="architecture" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Pathfinder × ATOM Architecture</h2>
+              <p class="card-tagline">
+                Keep Pathfinder as the system of record. Add ATOM as the intelligence engine.
+              </p>
+            </div>
+          </div>
+
+          <div class="pill-grid">
+            <div class="pill-card">
+              <div class="pill-title">Pathfinder Core</div>
+              <div>
+                Authentication, IQA templates, submissions, routing, and UI all remain in Pathfinder –
+                no rip‑and‑replace required.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">ATOM Services</div>
+              <div>
+                Event‑driven ingestion, CanonicalIQA normalization, retrieval‑augmented generation, Fit
+                Scoring Engine, coaching engine, and artifact generator.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Knowledge & Provider Data</div>
+              <div>
+                Provider capability models, Dynamic Matrices, Atlas data, case studies, and compliance facts
+                are indexed and versioned as ATOM’s ground truth.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Security & Governance</div>
+              <div>
+                TLS in transit, encryption at rest, role‑based access, audit logging, consent management, and
+                redaction support fit into existing enterprise controls.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion" style="margin-top:8px;">
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Schema‑First, Session‑Centric</span><small>CanonicalIQA + sessions</small>
+              </div>
+              <div class="accordion-body">
+                Every IQA and call becomes a typed “session” object: normalized questions, answers,
+                transcripts, signals, and artifacts. This unlocks consistent coaching, Dynamic Matrices,
+                and Atlas searches across all categories.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Fit Scoring Engine</span><small>Always‑on ranking</small>
+              </div>
+              <div class="accordion-body">
+                A multi‑factor scoring model continuously evaluates providers against requirements and
+                signals, with deterministic rules sitting on top, so non‑compliant providers simply
+                never surface.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Coaching Panel & Components</span><small>Windshield view</small>
+              </div>
+              <div class="accordion-body">
+                A controlled set of components – ProviderCard, ComparisonTable, FitMatrixPlot, Objection
+                Playbook – ensure coaching and Dynamic Matrices show up consistently, not as free‑form text blobs.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="roadmap" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Implementation Roadmap</h2>
+              <p class="card-tagline">
+                A 24‑week journey from “interesting” to “we can’t imagine Pathfinder without this.”
+              </p>
+            </div>
+          </div>
+
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>When</th>
+                <th>What You See</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0 · Discovery & Alignment</td>
+                <td>Week 0–1</td>
+                <td>Shared understanding of pilot category, data, and success metrics.</td>
+              </tr>
+              <tr>
+                <td>1 · Foundation</td>
+                <td>Weeks 1–3</td>
+                <td>CanonicalIQA, provider schemas, and RAG baseline running in a dev environment.</td>
+              </tr>
+              <tr>
+                <td>2 · IQA + Insights MVP</td>
+                <td>Weeks 3–6</td>
+                <td>One category live with coaching panel and &lt;5 minute, evidence‑backed briefs.</td>
+              </tr>
+              <tr>
+                <td>3 · Live Sessions & Ask the Matrix/Atlas</td>
+                <td>Weeks 6–10</td>
+                <td>Browser live sessions with real‑time guidance and conversational Matrix/Atlas queries.</td>
+              </tr>
+              <tr>
+                <td>4 · Scale to 5 Categories</td>
+                <td>Weeks 10–16</td>
+                <td>A schema factory and playbook for rapidly onboarding additional categories.</td>
+              </tr>
+              <tr>
+                <td>5 · Full Coverage</td>
+                <td>Weeks 16–24</td>
+                <td>All core categories running with ATOM inside Pathfinder, backed by performance dashboards.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ROI -->
+        <section id="roi" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Business Outcomes & Risk</h2>
+              <p class="card-tagline">
+                Speed, conversion, and advisor experience combine into a high‑confidence business case.
+              </p>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-label">IQA Time</div>
+              <div class="metric-value">60 → 20–25 min</div>
+              <div class="metric-caption">Advisors reclaim time and reduce customer fatigue.</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Turnaround</div>
+              <div class="metric-value">Days → Minutes</div>
+              <div class="metric-caption">Same‑session recommendations keep momentum and context intact.</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Annual Value (Example)</div>
+              <div class="metric-value">≈ $16.75M</div>
+              <div class="metric-caption">Illustrative 100‑rep model combining revenue uplift and time savings.</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">3‑Year ROI</div>
+              <div class="metric-value">&gt; 10×</div>
+              <div class="metric-caption">NPV‑positive with a short payback window.</div>
+            </div>
+          </div>
+
+          <div class="accordion" style="margin-top:8px;">
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Hallucinations & Trust</span><small>Evidence‑first, not model‑first</small>
+              </div>
+              <div class="accordion-body">
+                Provider facts are grounded in structured tables and indexed documents. Dynamic Matrices and
+                briefs highlight sources and reveal coverage, so advisors can see exactly how confident the
+                system is in each claim.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Adoption & Advisor Fatigue</span><small>Guidance that stays out of the way</small>
+              </div>
+              <div class="accordion-body">
+                Coaching is confidence‑gated and throttle‑controlled, with a “quiet mode” when advisors want
+                fewer prompts. Automated artifacts still deliver value, even if advisors choose to minimize
+                on‑screen suggestions.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Data Quality & Integration</span><small>API‑first, schema‑first</small>
+              </div>
+              <div class="accordion-body">
+                ATOM respects existing Pathfinder and Atlas data sources. It can launch against current
+                reality – with explicit unknowns – and improve as coverage grows, rather than waiting for a
+                “perfect” dataset.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team -->
+        <section id="team" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Team & Story</h2>
+              <p class="card-tagline">
+                A team that has already shipped production AI in healthcare, open‑source foundations, and complex B2B environments.
+              </p>
+            </div>
+          </div>
+
+          <div class="pill-grid">
+            <div class="pill-card">
+              <div class="pill-title">Matt Bravo · Co‑Founder & CMO</div>
+              <div>
+                Enterprise SaaS and GTM leader translating ATOM’s capabilities into category‑specific outcomes
+                for channel ecosystems like Pathfinder.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Paul Wallace · Co‑Founder & CTO</div>
+              <div>
+                AI systems architect with experience at scale in ADP, Cognizant, and Lowe’s Digital – designing
+                and deploying agentic and RAG systems in production.
+              </div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-title">Ben O’Leary · Strategic Architect</div>
+              <div>
+                Systems and ethical AI architect focused on making ATOM transparent, auditable, and aligned with
+                human workflows – not just technically impressive.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion" style="margin-top:8px;">
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Clinix AI – Healthcare AI Operating System</span><small>Real‑time ambient AI</small>
+              </div>
+              <div class="accordion-body">
+                Clinix AI reduces clinical documentation by double‑digit percentages while staying inside
+                a strict regulatory perimeter. The lesson for Pathfinder: ambitious AI projects can respect
+                compliance and still bend workflows in your favor.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>OWASP.org – Global Community Platform</span><small>High‑traffic transformation</small>
+              </div>
+              <div class="accordion-body">
+                Rebuilding OWASP’s web presence for millions of monthly visitors required tight phasing,
+                clean integration with existing content, and zero downtime – a similar playbook to upgrading
+                Pathfinder without disrupting today’s users.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live ATOM Examples -->
+        <section id="examples" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">See ATOM in the Wild</h2>
+              <p class="card-tagline">
+                Four live experiences that mirror exactly what Pathfinder × ATOM would feel like.
+              </p>
+            </div>
+          </div>
+
+          <div class="pill-grid">
+            <a class="pill-card" href="https://www.antimatterai.com/resources/vendor-matrix" target="_blank" rel="noopener noreferrer">
+              <div class="pill-title">AI Vendor Matrix</div>
+              <div>
+                Explore an interactive Dynamic Matrix that compares enterprise AI platforms across
+                deployment, security, and integrations – the same pattern we apply to Pathfinder
+                provider comparisons.
+              </div>
+              <div style="margin-top:6px;font-size:10px;color:#1d4ed8;font-weight:600;">
+                Open live Dynamic Matrix →
+              </div>
+            </a>
+
+            <a class="pill-card" href="https://www.antimatterai.com/resources/channel-partners" target="_blank" rel="noopener noreferrer">
+              <div class="pill-title">Trusted Advisor Assistant</div>
+              <div>
+                See a channel‑focused assistant that coaches partners through complex decisions,
+                showcasing how ATOM behaves as a co‑pilot for Pathfinder Trusted Advisors.
+              </div>
+              <div style="margin-top:6px;font-size:10px;color:#1d4ed8;font-weight:600;">
+                Try the advisor assistant →
+              </div>
+            </a>
+
+            <a class="pill-card" href="https://www.antimatterai.com/atom-intentiq" target="_blank" rel="noopener noreferrer">
+              <div class="pill-title">IntenIQ Signals</div>
+              <div>
+                Watch how IntenIQ captures and scores intent signals across conversations – the same
+                signal layer we use to drive Dynamic Matrices and coaching inside Pathfinder.
+              </div>
+              <div style="margin-top:6px;font-size:10px;color:#1d4ed8;font-weight:600;">
+                Explore IntenIQ →
+              </div>
+            </a>
+
+            <a class="pill-card" href="https://www.antimatterai.com/agentic-ai" target="_blank" rel="noopener noreferrer">
+              <div class="pill-title">ATOM Agentic Platform</div>
+              <div>
+                A full, turnkey agentic AI stack for enterprises. Pathfinder × ATOM is one focused
+                application of this platform, tuned specifically for channel partner discovery.
+              </div>
+              <div style="margin-top:6px;font-size:10px;color:#1d4ed8;font-weight:600;">
+                View the agentic platform →
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Assistant -->
+        <section id="assistant" class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <h2 class="card-title">Ask ATOM About Pathfinder</h2>
+              <p class="card-tagline">
+                Type a question and see how ATOM explains the story behind this concept – from Dynamic
+                Matrices to ROI.
+              </p>
+            </div>
+          </div>
+
+          <div id="assistantTranscript" class="assistant-box">
+            <div><strong>ATOM:</strong> Ask me how this changes life for advisors, what Dynamic Matrices actually do, or how Atlas fits in.</div>
+          </div>
+
+          <div class="assistant-input-row">
+            <input
+              id="assistantInput"
+              class="assistant-input"
+              type="text"
+              placeholder="e.g. What’s the biggest win for a Trusted Advisor?"
+            />
+            <button class="btn-primary" id="assistantSendBtn">Ask ATOM</button>
+          </div>
+
+          <p class="note">
+            In a full deployment, this panel would be backed by the live ATOM engine. Here it simulates
+            how ATOM would answer questions about this Pathfinder × ATOM concept.
+          </p>
+
+          <div class="cta-row" style="margin-top:8px;">
+            <button class="btn-secondary" onclick="window.open('https://www.antimatterai.com/resources/vendor-matrix','_blank')">
+              See Dynamic Matrix Live
+            </button>
+            <button class="btn-secondary" onclick="window.open('https://www.antimatterai.com/resources/channel-partners','_blank')">
+              Try Trusted Advisor Assistant
+            </button>
+            <button class="btn-secondary" onclick="window.open('https://www.antimatterai.com/atom-intentiq','_blank')">
+              Explore IntenIQ Signals
+            </button>
+            <button class="btn-secondary" onclick="window.open('https://www.antimatterai.com/agentic-ai','_blank')">
+              View ATOM Agentic Platform
+            </button>
+          </div>
+
+          <div class="cta-row" style="margin-top:10px;">
+            <button class="btn-secondary">Schedule a Pathfinder × ATOM Deep‑Dive</button>
+            <span class="note">Ideal audience: product, engineering, and Pathfinder owners in the same room.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Nav scrolling
+    const navList = document.getElementById('navList');
+    navList.addEventListener('click', (e) => {
+      const li = e.target.closest('.nav-item');
+      if (!li) return;
+      const targetId = li.dataset.target;
+      if (!targetId) return;
+      document.querySelectorAll('.nav-item').forEach((el) => el.classList.remove('active'));
+      li.classList.add('active');
+      const section = document.getElementById(targetId);
+      if (section) {
+        window.scrollTo({
+          top: section.getBoundingClientRect().top + window.scrollY - 70,
+          behavior: 'smooth'
+        });
+      }
+    });
+
+    // Executive metrics toggle
+    const metricsGrid = document.getElementById('metricsGrid');
+    const states = {
+      current: [
+        {
+          label: 'IQA Completion',
+          value: '≈ 60 min',
+          caption: 'Per category, often feeling like scripted data entry.'
+        },
+        {
+          label: 'Turnaround',
+          value: '3–5 days',
+          caption: 'Recommendations arrive long after the conversation energy peaks.'
+        },
+        {
+          label: 'Conversion',
+          value: 'Baseline',
+          caption: 'Advisor success depends heavily on individual hustle.'
+        },
+        {
+          label: 'Advisor Load',
+          value: 'High',
+          caption: 'Manual research, context juggling, and follow‑up orchestration.'
+        }
+      ],
+      atom: [
+        {
+          label: 'IQA Completion',
+          value: '20–25 min',
+          caption: 'Shorter, more conversational discovery sessions.'
+        },
+        {
+          label: 'Turnaround',
+          value: '< 5 minutes',
+          caption: 'Same‑session recommendations and artifacts, no queue.'
+        },
+        {
+          label: 'Conversion',
+          value: '+ 20–25%',
+          caption: 'Modeled uplift when advisors have a live co‑pilot and better artifacts.'
+        },
+        {
+          label: 'Revenue Impact',
+          value: '+ 10–20%',
+          caption: 'Uplift driven by higher close rates and better deal quality.'
+        }
+      ]
+    };
+
+    function renderMetrics(state) {
+      metricsGrid.innerHTML = '';
+      states[state].forEach((m) => {
+        const div = document.createElement('div');
+        div.className = 'metric-card';
+        div.innerHTML = `
+          <div class="metric-label">${m.label}</div>
+          <div class="metric-value">${m.value}</div>
+          <div class="metric-caption">${m.caption}</div>
+        `;
+        metricsGrid.appendChild(div);
+      });
+    }
+
+    renderMetrics('current');
+
+    document.getElementById('stateToggle').addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle-btn');
+      if (!btn) return;
+      const state = btn.dataset.state;
+      if (!state) return;
+      document.querySelectorAll('#stateToggle .toggle-btn').forEach((el) => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderMetrics(state);
+    });
+
+    // Accordions
+    document.querySelectorAll('.accordion-header').forEach((header) => {
+      header.addEventListener('click', () => {
+        const body = header.nextElementSibling;
+        if (!body) return;
+        const open = body.style.display === 'block';
+        body.style.display = open ? 'none' : 'block';
+      });
+    });
+
+    // Assistant (local demo responses with live links)
+    const qaPairs = [
+      {
+        q: /advisor|trusted advisor|rep|seller/i,
+        a:
+          "For a Trusted Advisor, the biggest win is that Pathfinder stops feeling like a long intake form followed by a black‑box wait. During the call, you get live guidance on what to ask next and how to frame it. As you capture answers, Dynamic Matrices and provider shortlists build themselves in the background. By the time you hang up, you already have a ranked recommendation, a story you can tell, and a customer‑ready artifact – instead of a to‑do list and a 3–5 day lag.\n\nWant to see a channel‑focused assistant in action? Try this Trusted Advisor Assistant: https://www.antimatterai.com/resources/channel-partners"
+      },
+      {
+        q: /dynamic matrix|dynamic matrices|matrix/i,
+        a:
+          "Dynamic Matrices go from “document we build later” to “live dashboard of the deal.” ATOM auto‑populates provider rows and scores in real time, adjusts rankings as requirements change, and lets you drill into any cell to see why a provider is strong or weak. Afterwards, it produces two versions: an internal view with confidence and coaching notes, and a polished customer view that makes your recommendation feel inevitable.\n\nYou can explore a live Dynamic Matrix experience here: https://www.antimatterai.com/resources/vendor-matrix"
+      },
+      {
+        q: /atlas|data center|datacenter/i,
+        a:
+          "Atlas already knows the global data center landscape; ATOM’s job is to make that knowledge usable in the middle of a conversation. As you capture requirements – latency, geography, power density, compliance – ATOM turns them into precise Atlas queries, applies non‑negotiable filters first, ranks what’s left by fit, and can answer plain‑language questions like “who fits this profile in APAC?” on the fly. Those results then flow straight into Dynamic Matrices for side‑by‑side comparison.\n\nTo see how signal and intent layers drive decisions, explore IntenIQ: https://www.antimatterai.com/atom-intentiq"
+      },
+      {
+        q: /5 *min|minutes|turnaround|speed|faster|queue/i,
+        a:
+          "The move to minutes‑level turnaround comes from treating Pathfinder as an event stream instead of a static form. As soon as an IQA and call begin, ATOM starts normalizing answers, retrieving provider data, applying Fit Scoring, and drafting artifacts. By the time a call ends, that pipeline has already run. The advisor sees recommendations, rationale, and drafts right inside Pathfinder, instead of waiting for an offline research cycle."
+      },
+      {
+        q: /roi|npv|value|uplift|business case/i,
+        a:
+          "The business case combines time savings and revenue. Time: shorter IQAs, no 2–4 hour research blocks, fewer back‑and‑forth cycles. Revenue: higher close rates when advisors can respond in the same session with a clear, evidence‑backed recommendation. In a typical 100‑rep, 5 IQA/week scenario, that easily stacks into eight‑figure annual value, with payback in months rather than years.\n\nIf you want to see the broader ATOM platform this builds on, check out: https://www.antimatterai.com/agentic-ai"
+      },
+      {
+        q: /risk|hallucination|trust|adoption|fatigue|data quality|integration/i,
+        a:
+          "The main risks – hallucinations, advisor overload, messy data, and integration – are handled structurally. Facts come from provider tables and documents, with clear coverage signals, so the model can’t quietly invent them. Coaching is confidence‑gated and can be dialed down when advisors just want automation, not guidance. Data models are designed to tolerate gaps instead of pretending everything is perfect. And the whole thing is built API‑first, so it plugs into Pathfinder instead of trying to replace it."
+      },
+      {
+        q: /phase|roadmap|timeline|how long/i,
+        a:
+          "The roadmap is designed to show value early and then scale. In the first 6 weeks you’d see one category live end‑to‑end, with a working coaching panel and under‑5‑minute recommendations. Then you layer on live sessions and conversational Matrix/Atlas queries, prove repeatability across a handful of categories, and finally roll out across the full Pathfinder taxonomy with dashboards on top. It’s a series of visible wins, not a single big‑bang launch."
+      },
+      {
+        q: /platform|agentic|full stack|turnkey/i,
+        a:
+          "Pathfinder × ATOM is one focused application of the broader ATOM agentic platform: ingestion, reasoning, orchestration, and control built as a turnkey stack for enterprises.\n\nYou can see the full agentic platform overview here: https://www.antimatterai.com/agentic-ai"
+      }
+    ];
+
+    function answerFromLocalDeck(query) {
+      for (const pair of qaPairs) {
+        if (pair.q.test(query)) return pair.a;
+      }
+      return (
+        "ATOM for Pathfinder is an embedded agentic AI layer that sits inside the workflow you already have. " +
+        "It listens as IQAs and conversations happen, turns that into provider intelligence and coaching in real time, " +
+        "and leaves both advisors and customers with a much clearer, faster path from discovery to decision."
+      );
+    }
+
+    const assistantInput = document.getElementById('assistantInput');
+    const assistantSendBtn = document.getElementById('assistantSendBtn');
+    const assistantTranscript = document.getElementById('assistantTranscript');
+
+    function appendMessage(role, text) {
+      const div = document.createElement('div');
+      div.style.marginTop = '4px';
+      div.innerHTML = '<strong>' + role + ':</strong> ' + text.replace(/\n/g, '<br />');
+      assistantTranscript.appendChild(div);
+      assistantTranscript.scrollTop = assistantTranscript.scrollHeight;
+    }
+
+    assistantSendBtn.addEventListener('click', () => {
+      const q = assistantInput.value.trim();
+      if (!q) return;
+      appendMessage('You', q);
+      assistantInput.value = '';
+      setTimeout(() => {
+        const a = answerFromLocalDeck(q);
+        appendMessage('ATOM', a);
+      }, 220);
+    });
+
+    assistantInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') assistantSendBtn.click();
+    });
+  </script>
+</body>
+</html>
