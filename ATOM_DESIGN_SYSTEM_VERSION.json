@@ -1,0 +1,18 @@
+{
+  "designSystem": "ATOM + Nirmata Holdings Brand Design Standard",
+  "version": "2.2.2",
+  "sourceRepo": "ATOM-Nirmata-Holdings-Brand-Design-Standard",
+  "sourceRef": "4dc80b9",
+  "adoptedAt": "2026-07-12",
+  "surface": "Avant Pathfinder powered by ATOM — concept deck (single static index.html)",
+  "identity": {
+    "accent": "#00F0DF",
+    "accentName": "ATOM Core teal",
+    "singleSource": true,
+    "product": "atom-core",
+    "defaultTheme": "dark",
+    "baseSurface": "#050607"
+  },
+  "endorsement": "ATOM, a Nirmata Holdings company",
+  "notes": "Canonical teal is the single identity hue. Product accent is atom-core (teal); no competing brand hue. Dark-first layered near-black surfaces; no grid background, no gradient button fills, no rainbow accent mixing."
+}
