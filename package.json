@@ -1,0 +1,13 @@
+{
+  "name": "atom-tsd-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avant Pathfinder powered by ATOM — concept deck. Adopts the ATOM + Nirmata Holdings Brand Design Standard v2.2.2.",
+  "type": "module",
+  "scripts": {
+    "check:brand": "node scripts/check-brand.mjs",
+    "test": "node --test tests/",
+    "verify": "npm run check:brand && npm test"
+  },
+  "license": "UNLICENSED"
+}
